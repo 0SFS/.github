@@ -52,6 +52,8 @@ exists, read its AGENTS.md.
 | UI screenshots / browser automation | [Browser testing](agent-reference.md#browser-testing) |
 | Phone, tablet or VR headset tests | [Testing as an agent](https://github.com/foss-earth/docs/blob/main/docs/agent-testing.md) |
 | Custom test link / user feedback file | [Test feedback](https://github.com/foss-earth/docs/blob/main/docs/test-feedback.md) |
+| A pilot's bug report zip, a crash to reproduce | [Reading a downloaded report](https://github.com/0SFS/fly/blob/main/docs/bug-reporting.md#reading-a-downloaded-report) |
+| Ground, landing, underground or hard impacts | [Ground contact](https://github.com/0SFS/ground-contact/blob/main/docs/ground-contact.md); open designs in its `docs/proposals/` |
 | Deploy / publish (only when requested) | [Publishing](agent-reference.md#publishing) |
 | Commit / release / licensing | [Contributions](agent-reference.md#contributions) and [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Previous conversation supplied | [History](agent-reference.md#history) |
