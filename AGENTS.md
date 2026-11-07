@@ -2,12 +2,17 @@
 
 Applies to every repository in this organization. Read this file, then follow
 only the task-relevant rows below. Linked guides are required for the work they
-cover; do not preload the whole documentation tree. Prefer adjacent checkouts
-(`../.github/`, `~/gh/foss-earth/docs/`); use the GitHub links when unavailable.
+cover; do not preload the whole documentation tree. In a conversation, point
+at a workspace file by its checkout path (`~/gh/foss-earth/research/docs/example.md`).
+A github.com blob URL 404s until that commit is pushed, and the person in the
+conversation has the repos. In documentation that will be read in a browser,
+use a GitHub link whenever the file has a repository, so a reader without the
+other checkouts can open it.
 Check `~/gh/0sfs/docs-priv` for developer-specific non-public docs; when it
 exists, read its AGENTS.md.
 
 - Write modular, reusable code. Put a behavior in one shared module and call it. Do not copy it into a feature, a screen, or a package.
+- Every camera a person steers has inertia: input eases in, and a flick or pinch carries on and slows to a stop, as FOSS Earth's [camera motion](https://github.com/foss-earth/docs/blob/main/docs/camera-motion.md) rules require. Steer a chase camera with `attachChaseCameraInput` (`@0sfs/controls/chaseCameraInput`), which glides every gesture with Controls → Camera → Glide. Never wire camera input without that glide, and never write another one.
 - No vendor lock-in. Do not bind the program, its files, or its reports to one editor, one agent product, one host, or one vendor SDK when a standard interface exists.
 - Write numeric kernels in Rust/WebAssembly as twins of a TypeScript reference in the same package (`ground-contact/wasm/`, `multirotor/wasm/`; no separate `native/` tree). Use shared-memory threads where they help, and keep work off the main thread unless it has to be there. See [WebAssembly cores](https://github.com/foss-earth/docs/blob/main/docs/webassembly-cores.md).
 - Preserve existing uncommitted work; stage explicit paths only.
@@ -47,6 +52,7 @@ exists, read its AGENTS.md.
 | Setup, commands, exports | The target repository’s README headings and `package.json`; open relevant sections only |
 | Find the owner / cross-repo work | [Repository map](https://github.com/foss-earth/docs/blob/main/docs/agent-start.md) |
 | UI / visible controls | [UI](agent-reference.md#ui); full shared layout spec linked there |
+| A camera, its input or its motion, in any view or page | FOSS Earth [camera motion](https://github.com/foss-earth/docs/blob/main/docs/camera-motion.md) and [physical UX](https://github.com/foss-earth/docs/blob/main/docs/physical-ux.md); [camera gestures](https://github.com/0SFS/controls/blob/main/docs/camera-gestures.md) and `chaseCameraInput.ts` in `controls` |
 | Maps / height preparation / key access | [Maps and prepared data](agent-reference.md#maps-and-prepared-data) |
 | Checks / performance / app code | [Checks](agent-reference.md#checks) |
 | UI screenshots / browser automation | [Browser testing](agent-reference.md#browser-testing) |
