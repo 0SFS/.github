@@ -17,6 +17,7 @@ exists, read its AGENTS.md.
 - Write numeric kernels in Rust/WebAssembly as twins of a TypeScript reference in the same package (`ground-contact/wasm/`, `multirotor/wasm/`; no separate `native/` tree). Use shared-memory threads where they help, and keep work off the main thread unless it has to be there. See [WebAssembly cores](https://github.com/foss-earth/docs/blob/main/docs/webassembly-cores.md).
 - Preserve existing uncommitted work; stage explicit paths only.
 - Put scratch files, logs and screenshots in the target repo’s ignored `build/`.
+- **Documentation format (`.html`):** We are switching documentation from `.md` to self-contained `.html`. Write new docs in `.html`, and whenever you update an existing `.md` doc, rewrite it in `.html` (with inline light/dark CSS and GitHub cross-repo links) and update its index links in `README.md`. Keep GitHub-rendered entry points (`README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`) in `.md`.
 - Specifications, design documents and proposals belong in the repository documentation tree (`docs/proposals/` in 0SFS/owning repos, `docs/docs/proposals/` in FOSS Earth). Never write them into tool artifact directories, `~/.gemini/`, or outside the workspace.
 - Never write project files or documentation into `~/.gemini/`.
 - Never expose/commit credentials or send personal data to another service.
@@ -51,6 +52,7 @@ exists, read its AGENTS.md.
 | --- | --- |
 | Setup, commands, exports | The target repository’s README headings and `package.json`; open relevant sections only |
 | Find the owner / cross-repo work | [Repository map](https://github.com/foss-earth/docs/blob/main/docs/agent-start.md) |
+| Documentation layout & `.html` format | [Documentation layout](https://github.com/foss-earth/docs/blob/main/docs/documentation-layout.html) |
 | UI / visible controls | [UI](agent-reference.md#ui); full shared layout spec linked there |
 | A camera, its input or its motion, in any view or page | FOSS Earth [camera motion](https://github.com/foss-earth/docs/blob/main/docs/camera-motion.md) and [physical UX](https://github.com/foss-earth/docs/blob/main/docs/physical-ux.md); [camera gestures](https://github.com/0SFS/controls/blob/main/docs/camera-gestures.md) and `chaseCameraInput.ts` in `controls` |
 | Maps / height preparation / key access | [Maps and prepared data](agent-reference.md#maps-and-prepared-data) |
@@ -63,7 +65,7 @@ exists, read its AGENTS.md.
 | Deploy / publish (only when requested) | [Publishing](agent-reference.md#publishing) |
 | Commit / release / licensing | [Contributions](agent-reference.md#contributions) and [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Previous conversation supplied | [History](agent-reference.md#history) |
-| Mods, mod kinds, what the flight starts with | [GitHub modding](../docs/proposals/github-modding.md), starting with its 29 October amendment. Everything the flight starts with is a mod brought in by `0SFS/default-modpack`; add a bundled mod to its `dependencies` and as a `file:` dependency of fly. |
+| Creating a mod | [Creating a mod](agent-reference.md#creating-a-mod). A new mod is opt-in. Do not add it to `0SFS/default-modpack` or to fly unless the user asks for it to ship with every flight. Try an unpublished checkout with Mods → This computer, not the GitHub field. |
 | 360° drone mod, drone capture, optical flow, quadcopter phone controls, drone flight model | [SPEC-360-DRONE](../docs/proposals/SPEC-360-DRONE.md); its section 4.8 gives the frames and signs. WebGPU is the only backend for that pipeline. The drones are the declarative `0SFS/Quadcopter`, `0SFS/DJI-Quadcopter`, `0SFS/DJI-Mini2`, and `0SFS/DJI-Air-2S` mods, in the default modpack. Runtime code loads through `droneGate.ts` only when a drone aircraft is applied. The flight model is [`multirotor/`](../multirotor/README.md). The [flight-model roadmap](../docs/proposals/360-drone-flight-model-roadmap-2026-10-28.md) has its status and open decisions. |
 
 Keep future AGENTS.md files as entry points: essential universal rules plus

@@ -140,6 +140,35 @@ dumping snapshots or reasoning. Verify historical claims against today's code.
   shared UI factory and follow the full [control design
   spec](https://github.com/foss-earth/docs/blob/main/docs/ui-layout.md#compact-segmented-choices).
 
+## Creating a mod
+
+A new mod is opt-in. It does not ship with every flight.
+
+Create it as its own repository, `~/gh/0sfs/<Repo>`, from the matching template
+(`mod-template-aircraft`, `mod-template-engine`, `mod-template-payload`, or
+`mod-template-plugin`). Keep `public/0sfs-mod.json`, validate with that
+template's `scripts/validate-mod.mjs`, and follow
+[modding.md](https://github.com/0SFS/docs/blob/main/modding.md) for the manifest,
+topics and Pages publish steps. Leave `execution` declarative unless the task
+needs wasm or JavaScript. The license is AGPL-3.0-only.
+
+Do not add the mod to `default-modpack/public/0sfs-mod.json`, and do not add a
+`file:` dependency for it in fly. Those two edits are how a mod becomes part of
+every flight: `scripts/link-packs.mjs` then bundles it, and the flight installs
+that pack before it reads the aircraft selection. Do that only when the user
+explicitly asks for the mod to ship with every flight. An aircraft that is not
+in `AIRCRAFT_IDS` still joins the gallery when its mod is installed. Do not add
+an opt-in aircraft id to `AIRCRAFT_IDS`.
+
+The dev server serves any sibling checkout that has `public/0sfs-mod.json` at
+`/dev-mods/<repo>/`. To try the mod, tell the user to open Mods, choose **This
+computer**, and add `0SFS/<Repo>`. That loads `/dev-mods/<repo>/0sfs-mod.json`.
+The GitHub choice, which is the default, loads
+`https://<owner>.github.io/<Repo>/0sfs-mod.json` and 404s until Pages is
+published. Do not publish, push, or create the GitHub repository unless the
+user asks. What the flight already starts with is the 29 October amendment in
+[GitHub modding](../docs/proposals/github-modding.md).
+
 ## Browser testing
 
 - **Screenshots for UI changes:** after a visible UI change, look at it in
